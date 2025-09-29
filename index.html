@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Improve Chinese Voice Guide</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            /* 優先使用 Roboto 字體，這是 Android/Samsung 風格的代表 */
+            font-family: 'Roboto', 'Noto Sans TC', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        /* 優化頁面切換動畫 */
+        .page {
+            transition: opacity 0.35s cubic-bezier(0.4, 0, 0.2, 1), transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .page.hidden {
+            opacity: 0;
+            transform: scale(0.97);
+            pointer-events: none;
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 1.5rem; /* 與容器內距 p-6 保持一致 */
+        }
+        .page.visible {
+            opacity: 1;
+            transform: scale(1);
+            position: static; /* 顯示時恢復靜態定位 */
+        }
+    </style>
+</head>
+<body class="bg-stone-100 text-stone-800 flex items-center justify-center min-h-screen p-4">
+
+    <div class="w-full max-w-md mx-auto">
+
+        <!-- 語言切換選單 -->
+        <div class="flex justify-center mb-6">
+            <div class="relative">
+                <select id="lang-switcher" class="block w-full bg-white border border-stone-300 rounded-full shadow-sm py-2 px-4 pr-10 text-base focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-amber-500 transition appearance-none">
+                    <option value="en">English</option>
+                    <option value="vi">Tiếng Việt</option>
+                    <option value="fr">Français</option>
+                    <option value="es">Español</option>
+                    <option value="id">Bahasa Indonesia</option>
+                    <option value="hi">हिन्दी</option>
+                    <option value="ja">日本語</option>
+                    <option value="de">Deutsch</option>
+                    <option value="fil">Filipino</option>
+                    <option value="ko">한국어</option>
+                    <option value="zh-TW">中文 (繁體)</option>
+                </select>
+                <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3 text-stone-500">
+                    <svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" /></svg>
+                </div>
+            </div>
+        </div>
+
+        <!-- 主內容容器 -->
+        <div class="relative bg-white p-6 rounded-[28px] shadow-lg ring-1 ring-black/5 overflow-hidden min-h-[520px]">
+
+            <!-- 提示頁 -->
+            <div id="notice-page" class="page visible">
+                <div class="text-center">
+                    <!-- App Icon -->
+                    <div class="flex justify-center mb-4">
+                        <div class="w-14 h-14 bg-gradient-to-br from-amber-400 to-orange-500 rounded-3xl flex items-center justify-center shadow-lg">
+                            <svg class="w-8 h-8 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9.594 3.94c.09-.542.56-.94 1.11-.94h2.593c.55 0 1.02.398 1.11.94l.213 1.281c.063.374.313.686.645.87.074.04.147.083.22.127.324.196.72.257 1.075.124l1.217-.456a1.125 1.125 0 011.37.49l1.296 2.247a1.125 1.125 0 01-.242 1.41l-1.028.927c-.24.218-.384.518-.384.845s.144.627.384.845l1.028.927a1.125 1.125 0 01.242 1.41l-1.296 2.247a1.125 1.125 0 01-1.37.49l-1.217-.456c-.355-.133-.75-.072-1.075.124a6.37 6.37 0 01-.22.127c-.331.183-.581.495-.645.87l-.213 1.281c-.09.543-.56.94-1.11.94h-2.593c-.55 0-1.02-.398-1.11-.94l-.213-1.281c-.063-.374-.313-.686-.645-.87a6.37 6.37 0 01-.22-.127c-.324-.196-.72-.257-1.075-.124l-1.217.456a1.125 1.125 0 01-1.37-.49l-1.296-2.247a1.125 1.125 0 01.242-1.41l1.028-.927c.24-.218.384.518.384.845s-.144-.627-.384-.845l-1.028-.927a1.125 1.125 0 01-.242-1.41l1.296-2.247a1.125 1.125 0 011.37-.49l1.217.456c.355.133.75.072 1.075-.124.073-.044.146-.087.22-.127.332-.183.582-.495.645-.87l.213-1.281z"></path>
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                            </svg>
+                        </div>
+                    </div>
+                    <h1 class="text-4xl font-extrabold mb-4 text-stone-900" data-translate-key="noticeTitle">語音設定</h1>
+                    <p class="text-base leading-relaxed mb-8 text-stone-600 max-w-md mx-auto" data-translate-key="noticeText">
+                        如果語音不清晰，請選擇您的裝置類型以進行高音質設定。
+                    </p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <!-- Android 按鈕 -->
+                    <button onclick="showPage('android-page')" class="group w-full bg-amber-500 hover:bg-amber-600 text-white font-bold py-4 px-4 rounded-full text-lg transition duration-200 transform hover:scale-102 focus:outline-none focus:ring-4 focus:ring-amber-400 flex items-center justify-center gap-3">
+                        <svg class="h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24"><path d="M19.9 12.66a1 1 0 0 1 0 .68l-2.23 4.02a1 1 0 0 1-1.3.48l-2.63-1.49a1 1 0 0 1-.34-1.32l.88-1.58-1.06-1.06-.01.01-.88 1.58a1 1 0 0 1-1.31.33l-2.64-1.49a1 1 0 0 1-.48-1.3l2.23-4.02a1 1 0 0 1 1.3-.48l2.64 1.49a1 1 0 0 1 .33 1.31l-.88 1.59.01.01 1.06 1.06.88-1.58a1 1 0 0 1 1.31-.34l2.63 1.49a1 1 0 0 1 .49 1.3zM8.9 7.55a1 1 0 1 1-1.79-.89 1 1 0 0 1 1.79.89zm6.4 0a1 1 0 1 1-1.8-.89 1 1 0 0 1 1.8.89z"/></svg>
+                        <span data-translate-key="androidButton">Android</span>
+                    </button>
+                    <!-- iPhone 按鈕 -->
+                    <button onclick="showPage('iphone-page')" class="group w-full bg-stone-200 hover:bg-stone-300 text-stone-800 font-bold py-4 px-4 rounded-full text-lg transition duration-200 focus:outline-none focus:ring-4 focus:ring-stone-300 flex items-center justify-center gap-3">
+                         <svg class="h-6 w-6" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M17.6,1.3C15.8,1.1,13.2,2.4,12,2.4c-1.2,0-3.3-1.2-5-1.1c-2.4,0-4.6,1.4-5.8,3.7C-0.3,7.2-0.2,11.2,1.3,14 c1.2,2.2,2.9,4.8,5.1,6.5c1.4,1.1,2.9,2.4,4.7,2.4c1.8,0,2.9-1.1,4.6-2.3c2.4-1.8,3.9-4.2,5.1-6.5c0-0.1,0-0.1,0-0.2 c-2.3-1.4-4.8-1.2-4.8-1.2s0.2-2.3,2-3.8c-1.8-1.5-4.2-1.9-5.3-1.9c-2.1,0-4.2,1.2-5.3,1.2c-1.1,0-2.8-1.1-4.4-1.1 c0.8-2.6,3.4-4.4,6.2-4.4c1.4,0,2.8,0.7,3.8,0.7s2.6-1,4-1.2L17.6,1.3z M15.1,6.1c0.1-2.4,2.2-3.8,2.3-3.8c-1.5-1-3.6-1.3-5-1.3 c-2.9,0-5.8,1.6-7.2,4.1c-0.1,0.2-0.2,0.4-0.2,0.6c0,0.1,0,0.2,0.1,0.2c2.1,0,4.5,1.2,5.8,1.2s3-1.5,5-1.5 C16.5,5.6,15.1,6,15.1,6.1z"></path></svg>
+                        <span data-translate-key="iphoneButton">iPhone</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Android 說明頁 -->
+            <div id="android-page" class="page hidden">
+                <h2 class="text-3xl font-extrabold mb-1 text-left text-stone-900" data-translate-key="howToTitle">設定</h2>
+                <h3 class="text-lg font-medium mb-8 text-left text-stone-500" data-translate-key="androidTitle">Android</h3>
+                <div class="space-y-2 divide-y divide-stone-100">
+                    <div class="flex items-center gap-4 py-4"><div class="flex-shrink-0 w-7 h-7 bg-amber-500 text-white rounded-full flex items-center justify-center text-sm font-bold pt-px">1</div><div class="text-stone-700 text-base" data-translate-key="androidStep1">打開 <b>設定</b> App。</div></div>
+                    <div class="flex items-center gap-4 py-4"><div class="flex-shrink-0 w-7 h-7 bg-amber-500 text-white rounded-full flex items-center justify-center text-sm font-bold pt-px">2</div><div class="text-stone-700 text-base" data-translate-key="androidStep2">搜尋「<b>文字轉語音</b>」 (Text-to-Speech / TTS)。</div></div>
+                    <div class="flex items-center gap-4 py-4"><div class="flex-shrink-0 w-7 h-7 bg-amber-500 text-white rounded-full flex items-center justify-center text-sm font-bold pt-px">3</div><div class="text-stone-700 text-base" data-translate-key="androidStep3">在 <b>偏好的引擎</b> 中，選擇 <b>Google 文字轉語音服務</b>。</div></div>
+                    <div class="flex items-center gap-4 py-4"><div class="flex-shrink-0 w-7 h-7 bg-amber-500 text-white rounded-full flex items-center justify-center text-sm font-bold pt-px">4</div><div class="text-stone-700 text-base" data-translate-key="androidStep4">如果找不到 Google，請從 Google Play 安裝/更新 <b>Speech Services by Google</b>。</div></div>
+                    <div class="flex items-center gap-4 py-4"><div class="flex-shrink-0 w-7 h-7 bg-amber-500 text-white rounded-full flex items-center justify-center text-sm font-bold pt-px">5</div><div class="text-stone-700 text-base" data-translate-key="androidStep5">點擊引擎旁邊的 <b>⚙️</b> → 選擇 <b>安裝語音資料</b> → 選擇 <b>中文（台灣）</b> → 下載 → 選擇 <b>高品質</b>。</div></div>
+                </div>
+                <div class="mt-8 text-center">
+                    <button onclick="showPage('notice-page')" class="bg-stone-200 hover:bg-stone-300 text-stone-800 font-bold py-3 px-8 rounded-full transition duration-200">
+                        <span data-translate-key="homeButton">返回</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- iPhone 說明頁 -->
+            <div id="iphone-page" class="page hidden">
+                <h2 class="text-3xl font-extrabold mb-1 text-left text-stone-900" data-translate-key="howToTitle">設定</h2>
+                <h3 class="text-lg font-medium mb-8 text-left text-stone-500" data-translate-key="iphoneTitle">iPhone</h3>
+                 <div class="space-y-2 divide-y divide-stone-100">
+                    <div class="flex items-center gap-4 py-4"><div class="flex-shrink-0 w-7 h-7 bg-stone-600 text-white rounded-full flex items-center justify-center text-sm font-bold pt-px">1</div><div class="text-stone-700 text-base" data-translate-key="iphoneStep1">打開 <b>設定</b> App。</div></div>
+                    <div class="flex items-center gap-4 py-4"><div class="flex-shrink-0 w-7 h-7 bg-stone-600 text-white rounded-full flex items-center justify-center text-sm font-bold pt-px">2</div><div class="text-stone-700 text-base" data-translate-key="iphoneStep2">進入 <b>輔助使用</b>。</div></div>
+                    <div class="flex items-center gap-4 py-4"><div class="flex-shrink-0 w-7 h-7 bg-stone-600 text-white rounded-full flex items-center justify-center text-sm font-bold pt-px">3</div><div class="text-stone-700 text-base" data-translate-key="iphoneStep3">點選 <b>語音內容</b>。</div></div>
+                    <div class="flex items-center gap-4 py-4"><div class="flex-shrink-0 w-7 h-7 bg-stone-600 text-white rounded-full flex items-center justify-center text-sm font-bold pt-px">4</div><div class="text-stone-700 text-base" data-translate-key="iphoneStep4">選擇 <b>聲音</b>。</div></div>
+                    <div class="flex items-center gap-4 py-4"><div class="flex-shrink-0 w-7 h-7 bg-stone-600 text-white rounded-full flex items-center justify-center text-sm font-bold pt-px">5</div><div class="text-stone-700 text-base" data-translate-key="iphoneStep5">找到 <b>中文（台灣）</b>。</div></div>
+                    <div class="flex items-center gap-4 py-4"><div class="flex-shrink-0 w-7 h-7 bg-stone-600 text-white rounded-full flex items-center justify-center text-sm font-bold pt-px">6</div><div class="text-stone-700 text-base" data-translate-key="iphoneStep6">點選 <b>☁️ 增強品質</b> 版本進行下載。</div></div>
+                </div>
+                <div class="mt-8 text-center">
+                    <button onclick="showPage('notice-page')" class="bg-stone-200 hover:bg-stone-300 text-stone-800 font-bold py-3 px-8 rounded-full transition duration-200">
+                        <span data-translate-key="homeButton">返回</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+<script>
+    // 翻譯內容保持不變
+    const translations = {
+        en: {
+            noticeTitle: "Voice settings",
+            noticeText: 'If the voice sounds unclear, please select your device type to set up high-quality voice.',
+            androidButton: "Android",
+            iphoneButton: "iPhone",
+            howToTitle: "Settings",
+            androidTitle: "Android",
+            androidStep1: "Open the <b>Settings</b> app.",
+            androidStep2: "Search for <b>Text-to-Speech / TTS</b>.",
+            androidStep3: "In <b>Preferred engine</b>, select <b>Speech Services by Google</b>.",
+            androidStep4: "If not available, install/update <b>Speech Services by Google</b> from Google Play.",
+            androidStep5: "Tap <b>⚙️</b> → <b>Install voice data</b> → Choose <b>Chinese (Taiwan)</b> → Download → Select <b>High-quality</b>.",
+            iphoneTitle: "iPhone",
+            iphoneStep1: "Open the <b>Settings</b> app.",
+            iphoneStep2: "Go to <b>Accessibility</b>.",
+            iphoneStep3: "Tap <b>Spoken Content</b>.",
+            iphoneStep4: "Tap <b>Voices</b>.",
+            iphoneStep5: "Choose <b>Chinese (Taiwan)</b>.",
+            iphoneStep6: "Tap the <b>☁️ Enhanced Quality</b> version to download.",
+            homeButton: "Back",
+        },
+        'zh-TW': {
+            noticeTitle: "語音設定",
+            noticeText: '如果語音不清晰，請選擇您的裝置類型以進行高音質設定。',
+            androidButton: "Android",
+            iphoneButton: "iPhone",
+            howToTitle: "設定",
+            androidTitle: "Android",
+            androidStep1: "打開 <b>設定</b> App。",
+            androidStep2: "搜尋「<b>文字轉語音</b>」 (Text-to-Speech / TTS)。",
+            androidStep3: "在 <b>偏好的引擎</b> 中，選擇 <b>Google 文字轉語音服務</b>。",
+            androidStep4: "如果找不到 Google，請從 Google Play 安裝/更新 <b>Speech Services by Google</b>。",
+            androidStep5: "點擊引擎旁邊的 <b>⚙️</b> → 選擇 <b>安裝語音資料</b> → 選擇 <b>中文（台灣）</b> → 下載 → 選擇 <b>高品質</b>。",
+            iphoneTitle: "iPhone",
+            iphoneStep1: "打開 <b>設定</b> App。",
+            iphoneStep2: "進入 <b>輔助使用</b>。",
+            iphoneStep3: "點選 <b>語音內容</b>。",
+            iphoneStep4: "選擇 <b>聲音</b>。",
+            iphoneStep5: "找到 <b>中文（台灣）</b>。",
+            iphoneStep6: "點選 <b>☁️ 增強品質</b> 版本進行下載。",
+            homeButton: "返回",
+        },
+        vi: {
+            noticeTitle: "Cài đặt giọng nói",
+            noticeText: 'Nếu giọng nói không rõ ràng, vui lòng chọn loại thiết bị của bạn để thiết lập giọng nói chất lượng cao.',
+            androidButton: "Android",
+            iphoneButton: "iPhone",
+            howToTitle: "Cài đặt",
+            androidTitle: "Android",
+            androidStep1: "Mở ứng dụng <b>Cài đặt</b>.",
+            androidStep2: "Tìm kiếm <b>Văn bản thành giọng nói / TTS</b>.",
+            androidStep3: "Trong <b>Công cụ ưu tiên</b>, chọn <b>Dịch vụ giọng nói của Google</b>.",
+            androidStep4: "Nếu không có, hãy cài đặt/cập nhật <b>Dịch vụ giọng nói của Google</b> từ Google Play.",
+            androidStep5: "Nhấn <b>⚙️</b> → <b>Cài đặt dữ liệu giọng nói</b> → Chọn <b>Tiếng Trung (Đài Loan)</b> → Tải xuống → Chọn <b>Chất lượng cao</b>.",
+            iphoneTitle: "iPhone",
+            iphoneStep1: "Mở ứng dụng <b>Cài đặt</b>.",
+            iphoneStep2: "Đi tới <b>Trợ năng</b>.",
+            iphoneStep3: "Nhấn vào <b>Nội dung nói</b>.",
+            iphoneStep4: "Nhấn vào <b>Giọng nói</b>.",
+            iphoneStep5: "Chọn <b>Tiếng Trung (Đài Loan)</b>.",
+            iphoneStep6: "Nhấn vào phiên bản <b>☁️ Chất lượng nâng cao</b> để tải xuống.",
+            homeButton: "Quay lại",
+        },
+        fr: {
+            noticeTitle: "Paramètres vocaux",
+            noticeText: "Si la voix n'est pas claire, veuillez sélectionner votre type d'appareil pour configurer la voix de haute qualité.",
+            androidButton: "Android",
+            iphoneButton: "iPhone",
+            howToTitle: "Paramètres",
+            androidTitle: "Android",
+            androidStep1: "Ouvrez l'application <b>Paramètres</b>.",
+            androidStep2: "Recherchez <b>Synthèse vocale / TTS</b>.",
+            androidStep3: "Dans <b>Moteur préféré</b>, sélectionnez <b>Services vocaux de Google</b>.",
+            androidStep4: "Sinon, installez/mettez à jour les <b>Services vocaux de Google</b> depuis Google Play.",
+            androidStep5: "Appuyez sur <b>⚙️</b> → <b>Installer les données vocales</b> → Choisissez <b>Chinois (Taïwan)</b> → Télécharger → Sélectionnez <b>Haute qualité</b>.",
+            iphoneTitle: "iPhone",
+            iphoneStep1: "Ouvrez l'application <b>Paramètres</b>.",
+            iphoneStep2: "Allez dans <b>Accessibilité</b>.",
+            iphoneStep3: "Appuyez sur <b>Contenu énoncé</b>.",
+            iphoneStep4: "Appuyez sur <b>Voix</b>.",
+            iphoneStep5: "Choisissez <b>Chinois (Taïwan)</b>.",
+            iphoneStep6: "Appuyez sur la version <b>☁️ Qualité améliorée</b> pour télécharger.",
+            homeButton: "Retour",
+        },
+        es: {
+            noticeTitle: "Configuración de voz",
+            noticeText: "Si la voz no es clara, seleccione su tipo de dispositivo para configurar la voz de alta calidad.",
+            androidButton: "Android",
+            iphoneButton: "iPhone",
+            howToTitle: "Configuración",
+            androidTitle: "Android",
+            androidStep1: "Abra la aplicación <b>Configuración</b>.",
+            androidStep2: "Busque <b>Texto a voz / TTS</b>.",
+            androidStep3: "En <b>Motor preferido</b>, seleccione <b>Servicios de voz de Google</b>.",
+            androidStep4: "Si no está disponible, instale/actualice <b>Servicios de voz de Google</b> desde Google Play.",
+            androidStep5: "Toque <b>⚙️</b> → <b>Instalar datos de voz</b> → Elija <b>Chino (Taiwán)</b> → Descargar → Seleccione <b>Alta calidad</b>.",
+            iphoneTitle: "iPhone",
+            iphoneStep1: "Abra la aplicación <b>Configuración</b>.",
+            iphoneStep2: "Vaya a <b>Accesibilidad</b>.",
+            iphoneStep3: "Toque <b>Contenido hablado</b>.",
+            iphoneStep4: "Toque <b>Voces</b>.",
+            iphoneStep5: "Elija <b>Chino (Taiwán)</b>.",
+            iphoneStep6: "Toque la versión <b>☁️ Calidad mejorada</b> para descargar.",
+            homeButton: "Volver",
+        },
+        id: {
+            noticeTitle: "Pengaturan Suara",
+            noticeText: "Jika suara tidak jelas, pilih jenis perangkat Anda untuk mengatur suara berkualitas tinggi.",
+            androidButton: "Android",
+            iphoneButton: "iPhone",
+            howToTitle: "Pengaturan",
+            androidTitle: "Android",
+            androidStep1: "Buka aplikasi <b>Pengaturan</b>.",
+            androidStep2: "Cari <b>Teks-ke-ucapan / TTS</b>.",
+            androidStep3: "Di <b>Mesin pilihan</b>, pilih <b>Layanan Suara oleh Google</b>.",
+            androidStep4: "Jika tidak tersedia, instal/perbarui <b>Layanan Suara oleh Google</b> dari Google Play.",
+            androidStep5: "Ketuk <b>⚙️</b> → <b>Instal data suara</b> → Pilih <b>Bahasa Mandarin (Taiwan)</b> → Unduh → Pilih <b>Kualitas tinggi</b>.",
+            iphoneTitle: "iPhone",
+            iphoneStep1: "Buka aplikasi <b>Pengaturan</b>.",
+            iphoneStep2: "Buka <b>Aksesibilitas</b>.",
+            iphoneStep3: "Ketuk <b>Konten yang Diucapkan</b>.",
+            iphoneStep4: "Ketuk <b>Suara</b>.",
+            iphoneStep5: "Pilih <b>Bahasa Mandarin (Taiwan)</b>.",
+            iphoneStep6: "Ketuk versi <b>☁️ Kualitas yang Ditingkatkan</b> untuk mengunduh.",
+            homeButton: "Kembali",
+        },
+        hi: {
+            noticeTitle: "आवाज सेटिंग्स",
+            noticeText: "यदि आवाज स्पष्ट नहीं है, तो उच्च-गुणवत्ता वाली आवाज सेट करने के लिए कृपया अपने डिवाइस का प्रकार चुनें।",
+            androidButton: "एंड्रॉयड",
+            iphoneButton: "आईफोन",
+            howToTitle: "सेटिंग्स",
+            androidTitle: "एंड्रॉयड",
+            androidStep1: "<b>सेटिंग्स</b> ऐप खोलें।",
+            androidStep2: "<b>टेक्स्ट-टू-स्पीच / टीटीएस</b> खोजें।",
+            androidStep3: "<b>पसंदीदा इंजन</b> में, <b>Google द्वारा वाक् सेवाएं</b> चुनें।",
+            androidStep4: "यदि उपलब्ध नहीं है, तो Google Play से <b>Google द्वारा वाक् सेवाएं</b> इंस्टॉल/अपडेट करें।",
+            androidStep5: "<b>⚙️</b> पर टैप करें → <b>वॉइस डेटा इंस्टॉल करें</b> → <b>चीनी (ताइवान)</b> चुनें → डाउनलोड करें → <b>उच्च-गुणवत्ता</b> चुनें।",
+            iphoneTitle: "आईफोन",
+            iphoneStep1: "<b>सेटिंग्स</b> ऐप खोलें।",
+            iphoneStep2: "<b>अभिगम्यता</b> पर जाएं।",
+            iphoneStep3: "<b>बोली गई सामग्री</b> पर टैप करें।",
+            iphoneStep4: "<b>आवाजें</b> पर टैप करें।",
+            iphoneStep5: "<b>चीनी (ताइवान)</b> चुनें।",
+            iphoneStep6: "डाउनलोड करने के लिए <b>☁️ उन्नत गुणवत्ता</b> संस्करण पर टैप करें।",
+            homeButton: "वापस",
+        },
+        ja: {
+            noticeTitle: "音声設定",
+            noticeText: "音声が不明瞭な場合は、デバイスの種類を選択して高品質の音声を設定してください。",
+            androidButton: "Android",
+            iphoneButton: "iPhone",
+            howToTitle: "設定",
+            androidTitle: "Android",
+            androidStep1: "<b>設定</b>アプリを開きます。",
+            androidStep2: "<b>テキスト読み上げ / TTS</b>を検索します。",
+            androidStep3: "<b>優先エンジン</b>で、<b>Googleによる音声サービス</b>を選択します。",
+            androidStep4: "利用できない場合は、Google Playから<b>Googleによる音声サービス</b>をインストール/更新してください。",
+            androidStep5: "<b>⚙️</b>をタップ→<b>音声データをインストール</b>→<b>中国語（台湾）</b>を選択→ダウンロード→<b>高品質</b>を選択します。",
+            iphoneTitle: "iPhone",
+            iphoneStep1: "<b>設定</b>アプリを開きます。",
+            iphoneStep2: "<b>アクセシビリティ</b>に移動します。",
+            iphoneStep3: "<b>読み上げコンテンツ</b>をタップします。",
+            iphoneStep4: "<b>声</b>をタップします。",
+            iphoneStep5: "<b>中国語（台湾）</b>を選択します。",
+            iphoneStep6: "<b>☁️ 強化品質</b>バージョンをタップしてダウンロードします。",
+            homeButton: "戻る",
+        },
+        de: {
+            noticeTitle: "Spracheinstellungen",
+            noticeText: "Wenn die Stimme unklar ist, wählen Sie bitte Ihren Gerätetyp aus, um eine hochwertige Stimme einzurichten.",
+            androidButton: "Android",
+            iphoneButton: "iPhone",
+            howToTitle: "Einstellungen",
+            androidTitle: "Android",
+            androidStep1: "Öffnen Sie die <b>Einstellungen</b>-App.",
+            androidStep2: "Suchen Sie nach <b>Text-zu-Sprache / TTS</b>.",
+            androidStep3: "Wählen Sie unter <b>Bevorzugte Engine</b> <b>Sprachdienste von Google</b> aus.",
+            androidStep4: "Falls nicht verfügbar, installieren/aktualisieren Sie <b>Sprachdienste von Google</b> aus dem Google Play Store.",
+            androidStep5: "Tippen Sie auf <b>⚙️</b> → <b>Sprachdaten installieren</b> → Wählen Sie <b>Chinesisch (Taiwan)</b> → Herunterladen → Wählen Sie <b>Hohe Qualität</b>.",
+            iphoneTitle: "iPhone",
+            iphoneStep1: "Öffnen Sie die <b>Einstellungen</b>-App.",
+            iphoneStep2: "Gehen Sie zu <b>Bedienungshilfen</b>.",
+            iphoneStep3: "Tippen Sie auf <b>Gesprochene Inhalte</b>.",
+            iphoneStep4: "Tippen Sie auf <b>Stimmen</b>.",
+            iphoneStep5: "Wählen Sie <b>Chinesisch (Taiwan)</b>.",
+            iphoneStep6: "Tippen Sie zum Herunterladen auf die Version <b>☁️ Verbesserte Qualität</b>.",
+            homeButton: "Zurück",
+        },
+        fil: {
+            noticeTitle: "Mga Setting ng Boses",
+            noticeText: "Kung hindi malinaw ang boses, mangyaring piliin ang uri ng iyong device upang i-set up ang mataas na kalidad na boses.",
+            androidButton: "Android",
+            iphoneButton: "iPhone",
+            howToTitle: "Mga Setting",
+            androidTitle: "Android",
+            androidStep1: "Buksan ang <b>Settings</b> app.",
+            androidStep2: "Hanapin ang <b>Text-to-Speech / TTS</b>.",
+            androidStep3: "Sa <b>Preferred engine</b>, piliin ang <b>Speech Services by Google</b>.",
+            androidStep4: "Kung hindi available, i-install/i-update ang <b>Speech Services by Google</b> mula sa Google Play.",
+            androidStep5: "I-tap ang <b>⚙️</b> → <b>I-install ang data ng boses</b> → Piliin ang <b>Chinese (Taiwan)</b> → I-download → Piliin ang <b>Mataas na kalidad</b>.",
+            iphoneTitle: "iPhone",
+            iphoneStep1: "Buksan ang <b>Settings</b> app.",
+            iphoneStep2: "Pumunta sa <b>Accessibility</b>.",
+            iphoneStep3: "I-tap ang <b>Spoken Content</b>.",
+            iphoneStep4: "I-tap ang <b>Mga Boses</b>.",
+            iphoneStep5: "Piliin ang <b>Chinese (Taiwan)</b>.",
+            iphoneStep6: "I-tap ang bersyon ng <b>☁️ Pinahusay na Kalidad</b> para i-download.",
+            homeButton: "Bumalik",
+        },
+        ko: {
+            noticeTitle: "음성 설정",
+            noticeText: "음성이 명확하지 않은 경우, 기기 유형을 선택하여 고품질 음성을 설정하십시오.",
+            androidButton: "Android",
+            iphoneButton: "iPhone",
+            howToTitle: "설정",
+            androidTitle: "Android",
+            androidStep1: "<b>설정</b> 앱을 엽니다.",
+            androidStep2: "<b>텍스트 음성 변환 / TTS</b>를 검색합니다.",
+            androidStep3: "<b>기본 엔진</b>에서 <b>Google의 음성 서비스</b>를 선택합니다.",
+            androidStep4: "사용할 수 없는 경우 Google Play에서 <b>Google의 음성 서비스</b>를 설치/업데이트합니다.",
+            androidStep5: "<b>⚙️</b>을 탭 → <b>음성 데이터 설치</b> → <b>중국어(대만)</b>를 선택 → 다운로드 → <b>고품질</b>을 선택합니다.",
+            iphoneTitle: "iPhone",
+            iphoneStep1: "<b>설정</b> 앱을 엽니다.",
+            iphoneStep2: "<b>손쉬운 사용</b>으로 이동합니다.",
+            iphoneStep3: "<b>소리내어 읽는 콘텐츠</b>를 탭합니다.",
+            iphoneStep4: "<b>음성</b>을 탭합니다.",
+            iphoneStep5: "<b>중국어(대만)</b>를 선택합니다.",
+            iphoneStep6: "<b>☁️ 향상된 품질</b> 버전을 탭하여 다운로드합니다.",
+            homeButton: "뒤로",
+        }
+    };
+
+    const langSwitcher = document.getElementById('lang-switcher');
+    const translatableElements = document.querySelectorAll('[data-translate-key]');
+    let currentPage = 'notice-page';
+
+    // 簡化後的翻譯功能
+    function setLanguage(lang) {
+        if (!translations[lang]) return;
+
+        translatableElements.forEach(el => {
+            const key = el.getAttribute('data-translate-key');
+            if (translations[lang][key]) {
+                el.innerHTML = translations[lang][key];
+            }
+        });
+
+        document.documentElement.lang = lang;
+        localStorage.setItem('preferredLanguage', lang);
+    }
+    
+    // 頁面切換功能
+    function showPage(pageId) {
+        if (currentPage === pageId) return;
+
+        const pages = ['notice-page', 'android-page', 'iphone-page'];
+        pages.forEach(id => {
+            const el = document.getElementById(id);
+            if (id === pageId) {
+                el.classList.remove('hidden');
+                el.classList.add('visible');
+            } else {
+                el.classList.add('hidden');
+                el.classList.remove('visible');
+            }
+        });
+        currentPage = pageId;
+    }
+
+    // 初始化頁面
+    document.addEventListener('DOMContentLoaded', () => {
+        const savedLang = localStorage.getItem('preferredLanguage');
+        // 偵測瀏覽器語言，若不支援則預設為英文
+        let initialLang = savedLang || navigator.language.split('-')[0];
+        if (!translations[initialLang]) {
+            initialLang = 'en';
+        }
+
+        langSwitcher.value = initialLang;
+        setLanguage(initialLang);
+        
+        langSwitcher.addEventListener('change', (event) => {
+            setLanguage(event.target.value);
+        });
+    });
+
+</script>
+
+</body>
+</html>
+
